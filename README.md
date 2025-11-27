@@ -249,31 +249,3 @@ jax-moe/
 | Large      | 32      | 8     | 99.1%     | 94.8%        | 8K samples/s  |
 
 *Benchmarks run on single A100 GPU with batch size 128*
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request. Key areas for contribution:
-
-- Additional expert architectures
-- New routing mechanisms
-- Performance optimizations
-- Documentation improvements
-- Benchmark results
-- Integration with other frameworks
-
-## Citation
-
-If you use this implementation in your research, please cite:
-
-```bibtex
-@software{jax_moe_2024,
-  title={JAX MoE: High-Performance Mixture of Experts Implementation},
-  author={Your Name},
-  year={2024},
-  url={https://github.com/your-username/jax-moe}
-}
-```
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
