@@ -1,0 +1,72 @@
+# JAX MoE Configuration File
+# This file contains all hyperparameters and settings for MoE training
+
+defaults:
+  - _self_
+
+# Random seed for reproducibility
+seed: 42
+
+# Model configuration
+model:
+  input_dim: 784        # MNIST input dimension
+  output_dim: 10        # Number of classes
+  num_experts: 8        # Number of expert networks
+  k: 4                  # Number of experts to route to (top-k)
+  capacity_factor: 1.25 # Expert capacity multiplier
+  router_noise_epsilon: 0.01    # Noise for load balancing during training
+  router_jitter_epsilon: 0.001  # Jitter for numerical stability
+  load_balance_temperature: 0.1 # Temperature for routing softmax
+  expert_hidden_dims: [512, 256] # Hidden layer dimensions for experts
+  expert_activation: "gelu"      # Activation function
+  expert_dropout_rate: 0.1       # Dropout rate for experts
+  use_expert_parallelism: true   # Whether to use parallel expert computation
+  dtype: "float32"               # Data type for computations
+
+# Training configuration
+training:
+  batch_size: 128
+  num_epochs: 10
+  seed: ${seed}
+  log_interval: 100      # Log every N steps
+  use_wandb: false       # Enable Weights & Biases logging
+  output_dir: "outputs/${now:%Y-%m-%d_%H-%M-%S}"
+
+  # Optimizer settings
+  optimizer:
+    base_lr: 0.001
+    warmup_steps: 1000
+    decay_steps: 50000
+    weight_decay: 0.0001
+
+  # Loss settings
+  loss:
+    aux_loss_weight: 0.01  # Weight for load balancing auxiliary loss
+
+  # Training optimizations
+  max_grad_norm: 1.0
+  use_mixed_precision: false
+
+# Evaluation configuration
+evaluation:
+  num_classes: 10
+  save_plots: true
+  plot_dir: "${training.output_dir}/plots"
+
+# Data configuration
+data:
+  dataset: "mnist"
+  data_dir: "data"
+  num_workers: 4
+  pin_memory: true
+
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Hardware configuration
+hardware:
+  device: "auto"  # auto, cpu, gpu, tpu
+  num_devices: 1
+  distributed: false
